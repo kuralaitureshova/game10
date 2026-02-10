@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Топырақтың экологиялық проблемалары – Білім лабиринті</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #8B7355 0%, #D4A574 50%, #6B8E23 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                repeating-linear-gradient(45deg, transparent, transparent 35px, rgba(255,255,255,0.03) 35px, rgba(255,255,255,0.03) 70px),
+                repeating-linear-gradient(-45deg, transparent, transparent 35px, rgba(0,0,0,0.03) 35px, rgba(0,0,0,0.03) 70px);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .kazakh-pattern {
+            position: fixed;
+            top: 10px;
+            left: 10px;
+            width: 80px;
+            height: 80px;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M50 10 L60 30 L80 30 L65 45 L70 65 L50 50 L30 65 L35 45 L20 30 L40 30 Z" fill="rgba(212,165,116,0.3)" stroke="rgba(139,115,85,0.5)" stroke-width="2"/></svg>') no-repeat center;
+            opacity: 0.4;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .kazakh-pattern.right {
+            left: auto;
+            right: 10px;
+            transform: rotate(45deg);
+        }
+
+        .game-wrapper {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(15px);
+            padding: 15px 25px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            max-width: 900px;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: repeating-linear-gradient(90deg, #D4A574 0px, #D4A574 10px, #6B8E23 10px, #6B8E23 20px, #8B7355 20px, #8B7355 30px);
+        }
+
+        .header h1 {
+            color: #fff;
+            font-size: 1.5rem;
+            text-align: center;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .progress-container {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 10px;
+            border-radius: 12px;
+            margin-top: 10px;
+        }
+
+        .progress-label {
+            color: #fff;
+            font-size: 0.9rem;
+            margin-bottom: 6px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .progress-bar {
+            background: rgba(0, 0, 0, 0.2);
+            height: 28px;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #6B8E23 0%, #9ACD32 100%);
+            width: 0%;
+            transition: width 0.6s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-weight: bold;
+            font-size: 0.9rem;
+            box-shadow: 0 2px 10px rgba(107, 142, 35, 0.5);
+        }
+
+        .controls-hint {
+            text-align: center;
+            margin-top: 10px;
+            color: #fff;
+            font-size: 0.85rem;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 6px 12px;
+            border-radius: 8px;
+        }
+
+        .game-container {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(15px);
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            position: relative;
+            width: 100%;
+            max-width: 900px;
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .maze-wrapper {
+            position: relative;
+            display: inline-block;
+        }
+
+        .maze-grid {
+            display: grid;
+            grid-template-columns: repeat(17, 40px);
+            grid-template-rows: repeat(13, 40px);
+            gap: 2px;
+            background: rgba(0, 0, 0, 0.1);
+            padding: 3px;
+            border-radius: 12px;
+            position: relative;
+        }
+
+        .cell {
+            width: 40px;
+            height: 40px;
+            position: relative;
+            transition: all 0.3s ease;
+            border-radius: 2px;
+        }
+
+        .wall {
+            background: linear-gradient(135deg, #3E2723 0%, #5D4037 100%);
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .path {
+            background: linear-gradient(135deg, #FFF8DC 0%, #F5DEB3 100%);
+            box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.1);
+        }
+
+        .path.walkable {
+            cursor: pointer;
+        }
+
+        .path.walkable:hover {
+            background: linear-gradient(135deg, #FFE4B5 0%, #FFD700 100%);
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
+            transform: scale(1.08);
+        }
+
+        .path.highlighted {
+            background: linear-gradient(135deg, #90EE90 0%, #98FB98 100%);
+            box-shadow: 0 0 20px rgba(144, 238, 144, 0.8);
+            animation: highlightPulse 1s infinite;
+        }
+
+        @keyframes highlightPulse {
+            0%, 100% {
+                box-shadow: 0 0 20px rgba(144, 238, 144, 0.8);
+            }
+            50% {
+                box-shadow: 0 0 30px rgba(144, 238, 144, 1);
+            }
+        }
+
+        .start {
+            background: linear-gradient(135deg, #4CAF50 0%, #66BB6A 100%);
+            box-shadow: 0 0 20px rgba(76, 175, 80, 0.6);
+            animation: startPulse 2s infinite;
+        }
+
+        @keyframes startPulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.7;
+            }
+        }
+
+        .exit {
+            background: linear-gradient(135deg, #9E9E9E 0%, #757575 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .exit.unlocked {
+            background: linear-gradient(135deg, #FF9800 0%, #FFB74D 100%);
+            box-shadow: 0 0 25px rgba(255, 152, 0, 0.8);
+            animation: exitPulse 1.5s infinite;
+        }
+
+        @keyframes exitPulse {
+            0%, 100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.8;
+                transform: scale(1.05);
+            }
+        }
+
+        .exit::after {
+            content: '🚪';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 24px;
+        }
+
+        .checkpoint-marker {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 28px;
+            height: 28px;
+            background: linear-gradient(135deg, #FFA726 0%, #FF9800 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-weight: bold;
+            font-size: 13px;
+            box-shadow: 0 4px 15px rgba(255, 167, 38, 0.6);
+            animation: checkpointGlow 2s infinite;
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        .checkpoint-marker.completed {
+            background: linear-gradient(135deg, #66BB6A 0%, #4CAF50 100%);
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.6);
+            animation: none;
+        }
+
+        .checkpoint-marker.completed::after {
+            content: '✓';
+            font-size: 16px;
+        }
+
+        @keyframes checkpointGlow {
+            0%, 100% {
+                box-shadow: 0 4px 15px rgba(255, 167, 38, 0.6);
+                transform: translate(-50%, -50%) scale(1);
+            }
+            50% {
+                box-shadow: 0 6px 25px rgba(255, 167, 38, 0.9);
+                transform: translate(-50%, -50%) scale(1.1);
+            }
+        }
+
+        .player {
+            position: absolute;
+            width: 36px;
+            height: 36px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 10;
+            filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.5));
+            pointer-events: none;
+            animation: playerBounce 0.6s ease-in-out infinite;
+            transform-origin: center center;
+        }
+
+        @keyframes playerBounce {
+            0%, 100% {
+                transform: translate(-50%, -50%) translateY(0);
+            }
+            50% {
+                transform: translate(-50%, -50%) translateY(-4px);
+            }
+        }
+
+        .player.moving {
+            animation: playerMove 0.4s ease-in-out;
+        }
+
+        @keyframes playerMove {
+            0%, 100% {
+                transform: translate(-50%, -50%) scale(1) translateY(0);
+            }
+            50% {
+                transform: translate(-50%, -50%) scale(1.15) translateY(-8px);
+            }
+        }
+
+        .player img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .player-fallback {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #8B4513 0%, #A0522D 100%);
+            border-radius: 50%;
+            box-shadow: 0 4px 12px rgba(139, 69, 19, 0.6);
+        }
+
+        .trail {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle, rgba(139, 69, 19, 0.6) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9;
+            animation: trailFade 0.8s ease-out forwards;
+            transform: translate(-50%, -50%);
+        }
+
+        @keyframes trailFade {
+            0% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0.3);
+            }
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #FFFFFF 0%, #F5F5F5 100%);
+            padding: 35px;
+            border-radius: 25px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+            animation: slideUp 0.5s ease;
+            border: 3px solid rgba(212, 165, 116, 0.5);
+            position: relative;
+        }
+
+        .modal-content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: repeating-linear-gradient(90deg, #8B7355 0px, #8B7355 15px, #D4A574 15px, #D4A574 30px, #6B8E23 30px, #6B8E23 45px);
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(100px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-header h2 {
+            color: #8B7355;
+            font-size: 1.4rem;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .question-number {
+            color: #6B8E23;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .question-text {
+            font-size: 1.2rem;
+            color: #333;
+            margin-bottom: 25px;
+            line-height: 1.6;
+            font-weight: 500;
+            text-align: center;
+            padding: 18px;
+            background: rgba(212, 165, 116, 0.1);
+            border-radius: 12px;
+            border-left: 4px solid #D4A574;
+        }
+
+        .answers-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .answer-btn {
+            background: linear-gradient(135deg, #8B7355 0%, #A0826D 100%);
+            color: #fff;
+            border: none;
+            padding: 15px 20px;
+            border-radius: 12px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: left;
+            box-shadow: 0 4px 15px rgba(139, 115, 85, 0.3);
+            border: 2px solid transparent;
+            font-weight: 500;
+        }
+
+        .answer-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(139, 115, 85, 0.5);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .answer-btn.correct {
+            background: linear-gradient(135deg, #4CAF50 0%, #66BB6A 100%);
+            animation: correctPulse 0.6s ease;
+            border-color: #2E7D32;
+        }
+
+        .answer-btn.wrong {
+            background: linear-gradient(135deg, #E53935 0%, #EF5350 100%);
+            animation: wrongShake 0.6s ease;
+            border-color: #C62828;
+        }
+
+        @keyframes correctPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes wrongShake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            50% { transform: translateX(8px); }
+            75% { transform: translateX(-4px); }
+        }
+
+        .warning-message {
+            color: #E53935;
+            font-weight: bold;
+            margin-top: 15px;
+            text-align: center;
+            font-size: 1.1rem;
+            animation: fadeIn 0.3s ease;
+            padding: 12px;
+            background: rgba(229, 57, 53, 0.1);
+            border-radius: 8px;
+            border: 2px solid rgba(229, 57, 53, 0.3);
+        }
+
+        .success-screen {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #6B8E23 0%, #8B7355 50%, #D4A574 100%);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .success-content {
+            text-align: center;
+            color: #fff;
+            animation: zoomIn 0.7s ease;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            padding: 50px 35px;
+            border-radius: 25px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            max-width: 600px;
+            position: relative;
+        }
+
+        .success-content::before {
+            content: '🎊';
+            position: absolute;
+            top: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 4rem;
+            animation: celebration 2s ease-in-out infinite;
+        }
+
+        @keyframes celebration {
+            0%, 100% { transform: translateX(-50%) rotate(0deg); }
+            25% { transform: translateX(-50%) rotate(-15deg); }
+            75% { transform: translateX(-50%) rotate(15deg); }
+        }
+
+        @keyframes zoomIn {
+            from {
+                transform: scale(0.5);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .success-content h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 10px rgba(0, 0, 0, 0.3);
+            font-weight: 700;
+        }
+
+        .success-content p {
+            font-size: 1.4rem;
+            line-height: 1.6;
+            text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.2);
+            margin-bottom: 25px;
+        }
+
+        .restart-btn {
+            background: linear-gradient(135deg, #FF9800 0%, #FFB74D 100%);
+            color: #fff;
+            border: none;
+            padding: 15px 35px;
+            border-radius: 12px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(255, 152, 0, 0.4);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            font-weight: 600;
+        }
+
+        .restart-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 152, 0, 0.6);
+        }
+
+        @media (max-height: 800px) {
+            .header h1 {
+                font-size: 1.2rem;
+            }
+            .maze-grid {
+                grid-template-columns: repeat(17, 35px);
+                grid-template-rows: repeat(13, 35px);
+            }
+            .cell {
+                width: 35px;
+                height: 35px;
+            }
+            .player {
+                width: 32px;
+                height: 32px;
+            }
+        }
+
+        @media (max-height: 650px) {
+            .maze-grid {
+                grid-template-columns: repeat(17, 30px);
+                grid-template-rows: repeat(13, 30px);
+            }
+            .cell {
+                width: 30px;
+                height: 30px;
+            }
+            .player {
+                width: 28px;
+                height: 28px;
+            }
+            .header {
+                padding: 10px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="kazakh-pattern"></div>
+    <div class="kazakh-pattern right"></div>
+
+    <div class="game-wrapper">
+        <div class="header">
+            <h1>🌱 Топырақтың экологиялық проблемалары – Білім лабиринті</h1>
+            <div class="progress-container">
+                <div class="progress-label">Прогресс</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressBar">0 / 10</div>
+                </div>
+            </div>
+            <div class="controls-hint">
+                🖱️ Тінтуірмен жүріңіз - Жасыл жасушаларды басыңыз
+            </div>
+        </div>
+
+        <div class="game-container">
+            <div class="maze-wrapper">
+                <div class="maze-grid" id="mazeGrid"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="quizModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="question-number" id="questionNumber">Сұрақ 1 / 10</div>
+                <h2>📚 Білім сұрағы</h2>
+            </div>
+            <div class="question-text" id="questionText"></div>
+            <div class="answers-grid" id="answersGrid"></div>
+            <div class="warning-message" id="warningMessage" style="display:none;"></div>
+        </div>
+    </div>
+
+    <div class="success-screen" id="successScreen">
+        <div class="success-content">
+            <h1>🎉 Құттықтаймыз!</h1>
+            <p>Сіз топырақтың экологиялық проблемалары бойынша лабиринттен сәтті өттіңіз!</p>
+            <button class="restart-btn" onclick="location.reload()">🔄 Қайта бастау</button>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                question: "Топырақтың ластануы дегеніміз:",
+                answers: [
+                    "A. Топырақтың ылғалдануы",
+                    "B. Зиянды заттардың жиналуы",
+                    "C. Өсімдіктің өсуі",
+                    "D. Құнарлылықтың артуы"
+                ],
+                correct: 1
+            },
+            {
+                question: "Пестицидтердің негізгі мақсаты:",
+                answers: [
+                    "A. Топырақты байыту",
+                    "B. Зиянкестерді жою",
+                    "C. Суару",
+                    "D. Ауа тазарту"
+                ],
+                correct: 1
+            },
+            {
+                question: "Пестицидтердің кері әсері:",
+                answers: [
+                    "A. Өнім артады",
+                    "B. Пайдалы жәндіктер жойылады",
+                    "C. Топырақ тазарады",
+                    "D. Ылғал көбейеді"
+                ],
+                correct: 1
+            },
+            {
+                question: "Минералды тыңайтқыштар шамадан тыс қолданылса:",
+                answers: [
+                    "A. Топырақ жақсарады",
+                    "B. Өнім ластанады",
+                    "C. Су көбейеді",
+                    "D. Жел азаяды"
+                ],
+                correct: 1
+            },
+            {
+                question: "Өнеркәсіп қалдықтары топыраққа қалай әсер етеді?",
+                answers: [
+                    "A. Құнарлылығын арттырады",
+                    "B. Экожүйені бұзады",
+                    "C. Өсімдікті көбейтеді",
+                    "D. Су көзін ашады"
+                ],
+                correct: 1
+            },
+            {
+                question: "Радиоактивті заттар топырақта:",
+                answers: [
+                    "A. Жылдам жойылады",
+                    "B. Ұзақ уақыт сақталады",
+                    "C. Су арқылы кетеді",
+                    "D. Әсер етпейді"
+                ],
+                correct: 1
+            },
+            {
+                question: "Топырақтың ластануы ең алдымен кімге қауіпті?",
+                answers: [
+                    "A. Тек жануарларға",
+                    "B. Тек өсімдіктерге",
+                    "C. Адамға және тірі ағзаларға",
+                    "D. Тек топыраққа"
+                ],
+                correct: 2
+            },
+            {
+                question: "Топырақтың сүзгілік қызметі дегеніміз:",
+                answers: [
+                    "A. Су өткізбеу",
+                    "B. Зиянды заттарды ұстап қалу",
+                    "C. Ауаны тазалау",
+                    "D. Құмды көшіру"
+                ],
+                correct: 1
+            },
+            {
+                question: "Қатты тұрмыстық қалдықтар неге қауіпті?",
+                answers: [
+                    "A. Тек сыртқы түрі үшін",
+                    "B. Улы заттар бөледі",
+                    "C. Су береді",
+                    "D. Өсімдік өсіреді"
+                ],
+                correct: 1
+            },
+            {
+                question: "Ластанған топырақты тазалаудың бір жолы:",
+                answers: [
+                    "A. Қайта жырту",
+                    "B. Фиторемедиация",
+                    "C. Мал жаю",
+                    "D. Қоқыс көму"
+                ],
+                correct: 1
+            }
+        ];
+
+        const mazeLayout = [
+            [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
+            [1,'S',0,0,1,0,0,0,1,0,0,0,1,0,0,0,1],
+            [1,1,1,0,1,0,1,0,1,0,1,0,1,0,1,'C1',1],
+            [1,0,0,0,0,0,1,0,0,0,1,0,0,0,1,0,1],
+            [1,0,1,1,1,1,1,1,1,1,1,1,1,0,1,0,1],
+            [1,0,'C2',0,0,0,0,0,'C3',0,0,0,1,0,'C4',0,1],
+            [1,1,1,0,1,1,1,0,1,1,1,0,1,1,1,0,1],
+            [1,0,0,0,1,'C5',0,0,0,'C6',1,0,0,0,0,0,1],
+            [1,0,1,1,1,1,1,1,1,0,1,1,1,1,1,0,1],
+            [1,0,'C7',0,0,0,'C8',0,0,0,0,0,'C9',0,0,0,1],
+            [1,1,1,1,1,0,1,1,1,1,1,1,1,0,1,1,1],
+            [1,0,0,0,0,0,0,0,0,0,0,0,'C10',0,0,'E',1],
+            [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+        ];
+
+        const gameState = {
+            playerRow: 1,
+            playerCol: 1,
+            canMove: true,
+            completedCheckpoints: new Set(),
+            currentCheckpoint: null,
+            exitUnlocked: false,
+            cells: [],
+            playerElement: null
+        };
+
+        const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+
+        function playCorrectSound() {
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            
+            oscillator.frequency.setValueAtTime(523.25, audioContext.currentTime);
+            oscillator.frequency.setValueAtTime(659.25, audioContext.currentTime + 0.1);
+            oscillator.frequency.setValueAtTime(783.99, audioContext.currentTime + 0.2);
+            
+            gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
+            
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + 0.5);
+        }
+
+        function playWrongSound() {
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            
+            oscillator.frequency.setValueAtTime(200, audioContext.currentTime);
+            oscillator.frequency.setValueAtTime(150, audioContext.currentTime + 0.1);
+            
+            gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.3);
+            
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + 0.3);
+        }
+
+        function createTrail(x, y) {
+            const trail = document.createElement('div');
+            trail.className = 'trail';
+            trail.style.left = x + 'px';
+            trail.style.top = y + 'px';
+            document.getElementById('mazeGrid').appendChild(trail);
+            
+            setTimeout(() => {
+                trail.remove();
+            }, 800);
+        }
+
+        function initGame() {
+            const mazeGrid = document.getElementById('mazeGrid');
+            mazeGrid.innerHTML = '';
+            gameState.cells = [];
+
+            mazeLayout.forEach((row, rowIndex) => {
+                gameState.cells[rowIndex] = [];
+                row.forEach((cellType, colIndex) => {
+                    const cellDiv = document.createElement('div');
+                    cellDiv.className = 'cell';
+                    cellDiv.dataset.row = rowIndex;
+                    cellDiv.dataset.col = colIndex;
+
+                    if (cellType === 1) {
+                        cellDiv.classList.add('wall');
+                    } else if (cellType === 'S') {
+                        cellDiv.classList.add('start', 'path');
+                        cellDiv.dataset.type = 'start';
+                    } else if (cellType === 'E') {
+                        cellDiv.classList.add('exit', 'path');
+                        cellDiv.dataset.type = 'exit';
+                    } else if (cellType === 0) {
+                        cellDiv.classList.add('path');
+                        cellDiv.dataset.type = 'path';
+                    } else if (typeof cellType === 'string' && cellType.startsWith('C')) {
+                        cellDiv.classList.add('path');
+                        cellDiv.dataset.type = 'checkpoint';
+                        cellDiv.dataset.checkpoint = cellType;
+                        
+                        const marker = document.createElement('div');
+                        marker.className = 'checkpoint-marker';
+                        marker.textContent = cellType.substring(1);
+                        cellDiv.appendChild(marker);
+                    }
+
+                    cellDiv.addEventListener('click', () => handleCellClick(rowIndex, colIndex));
+                    mazeGrid.appendChild(cellDiv);
+                    gameState.cells[rowIndex][colIndex] = cellDiv;
+                });
+            });
+
+            createPlayer();
+            updatePlayerPosition();
+            highlightWalkableCells();
+        }
+
+        function createPlayer() {
+            const mazeGrid = document.getElementById('mazeGrid');
+            const playerDiv = document.createElement('div');
+            playerDiv.id = 'player';
+            playerDiv.className = 'player';
+            playerDiv.innerHTML = `
+                <img src="soil.png" alt="Player" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <div class="player-fallback" style="display:none;"></div>
+            `;
+            mazeGrid.appendChild(playerDiv);
+            gameState.playerElement = playerDiv;
+        }
+
+        function updatePlayerPosition() {
+            const player = gameState.playerElement;
+            if (!player) return;
+
+            const targetCell = gameState.cells[gameState.playerRow][gameState.playerCol];
+            const gridRect = document.getElementById('mazeGrid').getBoundingClientRect();
+            const cellRect = targetCell.getBoundingClientRect();
+            
+            // Calculate the center of the cell relative to the grid
+            const left = cellRect.left - gridRect.left + cellRect.width / 2;
+            const top = cellRect.top - gridRect.top + cellRect.height / 2;
+            
+            createTrail(left, top);
+            
+            // Position player at the center - the translate(-50%, -50%) in CSS will center it
+            player.style.left = left + 'px';
+            player.style.top = top + 'px';
+            
+            player.classList.add('moving');
+            setTimeout(() => {
+                player.classList.remove('moving');
+            }, 400);
+        }
+
+        function highlightWalkableCells() {
+            document.querySelectorAll('.highlighted').forEach(cell => {
+                cell.classList.remove('highlighted', 'walkable');
+            });
+
+            if (!gameState.canMove) return;
+
+            const directions = [
+                [-1, 0], [1, 0], [0, -1], [0, 1]
+            ];
+
+            directions.forEach(([dRow, dCol]) => {
+                const newRow = gameState.playerRow + dRow;
+                const newCol = gameState.playerCol + dCol;
+
+                if (newRow >= 0 && newRow < mazeLayout.length && 
+                    newCol >= 0 && newCol < mazeLayout[0].length) {
+                    
+                    const cellType = mazeLayout[newRow][newCol];
+                    
+                    if (cellType !== 1) {
+                        if (cellType === 'E' && !gameState.exitUnlocked) {
+                            return;
+                        }
+                        
+                        const cell = gameState.cells[newRow][newCol];
+                        cell.classList.add('highlighted', 'walkable');
+                    }
+                }
+            });
+        }
+
+        function handleCellClick(row, col) {
+            if (!gameState.canMove) return;
+
+            const rowDiff = Math.abs(row - gameState.playerRow);
+            const colDiff = Math.abs(col - gameState.playerCol);
+
+            if ((rowDiff === 1 && colDiff === 0) || (rowDiff === 0 && colDiff === 1)) {
+                const cellType = mazeLayout[row][col];
+
+                if (cellType === 1) {
+                    return;
+                }
+
+                if (cellType === 'E' && !gameState.exitUnlocked) {
+                    return;
+                }
+
+                gameState.playerRow = row;
+                gameState.playerCol = col;
+                updatePlayerPosition();
+                highlightWalkableCells();
+
+                setTimeout(() => {
+                    if (typeof cellType === 'string' && cellType.startsWith('C')) {
+                        const checkpointNum = parseInt(cellType.substring(1)) - 1;
+                        if (!gameState.completedCheckpoints.has(checkpointNum)) {
+                            gameState.currentCheckpoint = checkpointNum;
+                            showQuiz(checkpointNum);
+                        }
+                    }
+
+                    if (cellType === 'E' && gameState.exitUnlocked) {
+                        showSuccess();
+                    }
+                }, 400);
+            }
+        }
+
+        function showQuiz(checkpointIndex) {
+            gameState.canMove = false;
+            highlightWalkableCells();
+            
+            const modal = document.getElementById('quizModal');
+            const questionNumber = document.getElementById('questionNumber');
+            const questionText = document.getElementById('questionText');
+            const answersGrid = document.getElementById('answersGrid');
+            const warningMessage = document.getElementById('warningMessage');
+
+            questionNumber.textContent = `Сұрақ ${checkpointIndex + 1} / 10`;
+            questionText.textContent = questions[checkpointIndex].question;
+            warningMessage.style.display = 'none';
+            answersGrid.innerHTML = '';
+
+            questions[checkpointIndex].answers.forEach((answer, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'answer-btn';
+                btn.textContent = answer;
+                btn.onclick = () => checkAnswer(index, checkpointIndex, btn);
+                answersGrid.appendChild(btn);
+            });
+
+            modal.style.display = 'flex';
+        }
+
+        function checkAnswer(selectedIndex, checkpointIndex, btn) {
+            const warningMessage = document.getElementById('warningMessage');
+            const allButtons = document.querySelectorAll('.answer-btn');
+            
+            allButtons.forEach(b => b.style.pointerEvents = 'none');
+
+            if (selectedIndex === questions[checkpointIndex].correct) {
+                btn.classList.add('correct');
+                playCorrectSound();
+                
+                setTimeout(() => {
+                    gameState.completedCheckpoints.add(checkpointIndex);
+                    updateProgress();
+                    markCheckpointCompleted(checkpointIndex);
+                    document.getElementById('quizModal').style.display = 'none';
+                    gameState.canMove = true;
+                    highlightWalkableCells();
+
+                    if (gameState.completedCheckpoints.size === 10) {
+                        unlockExit();
+                    }
+                }, 1200);
+            } else {
+                btn.classList.add('wrong');
+                playWrongSound();
+                warningMessage.textContent = '❌ Қате жауап! Қайталап көріңіз.';
+                warningMessage.style.display = 'block';
+
+                setTimeout(() => {
+                    btn.classList.remove('wrong');
+                    warningMessage.style.display = 'none';
+                    allButtons.forEach(b => b.style.pointerEvents = 'auto');
+                }, 1500);
+            }
+        }
+
+        function updateProgress() {
+            const progressBar = document.getElementById('progressBar');
+            const percentage = (gameState.completedCheckpoints.size / 10) * 100;
+            progressBar.style.width = percentage + '%';
+            progressBar.textContent = `${gameState.completedCheckpoints.size} / 10`;
+        }
+
+        function markCheckpointCompleted(checkpointIndex) {
+            const checkpoint = document.querySelector(`[data-checkpoint="C${checkpointIndex + 1}"] .checkpoint-marker`);
+            if (checkpoint) {
+                checkpoint.classList.add('completed');
+                checkpoint.textContent = '';
+            }
+        }
+
+        function unlockExit() {
+            gameState.exitUnlocked = true;
+            const exitCell = document.querySelector('[data-type="exit"]');
+            if (exitCell) {
+                exitCell.classList.add('unlocked');
+            }
+            highlightWalkableCells();
+        }
+
+        function showSuccess() {
+            document.getElementById('successScreen').style.display = 'flex';
+        }
+
+        window.addEventListener('resize', () => {
+            updatePlayerPosition();
+        });
+
+        window.addEventListener('load', () => {
+            initGame();
+        });
+    </script>
+</body>
+</html>
